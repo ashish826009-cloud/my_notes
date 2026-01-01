@@ -1,0 +1,101 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'notes/css/style.css' %}">
+    <title>Notes</title>
+</head>
+
+<body>
+
+
+    <div id="nav">
+        <div id="nav-cont">
+            <a id="login-link" href="{% url 'login' %}">
+                <h4>Login</h4>
+            </a>
+            <a href="{% url 'register' %}" id="register-link">
+                <h4>Register</h4>
+            </a>
+            <a id="logout-link" href="#" onclick="localStorage.clear();
+            window.location.href='/';">
+                <h4>Logout</h4>
+            </a>
+        </div>
+    </div>
+    <form method="POST">
+        {% csrf_token %}
+        <div id="main">
+            <div class="field">
+                <h4>Title</h4>
+                <input name="title" type="text">
+            </div>
+            <div class="field">
+                <h4>Notes</h4>
+                <input name="notes" type="text">
+            </div>
+            <div class="field">
+                <div id="note-btn"><button type="submit">Note</button></div>
+
+            </div>
+        </div>
+    </form>
+
+    <div id="wrapper">
+        <div id="cont-title">
+            <h2>Notes</h2>
+    </div>
+
+    {% for note in notes %}
+    <div class="history">
+        <div class="cont">
+            <h4>{{note.title}}</h4>
+            <h6>{{note.notes}}</h6>
+        </div>
+        <div class="time">
+            <h6>{{note.created_at}}</h6>
+        </div>
+    </div>
+    {% endfor %}
+    </div>
+
+
+
+
+
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const loginlink = document.getElementById("login-link");
+            const registerlink = document.getElementById("register-link")
+            const logoutlink = document.getElementById("logout-link");
+            const token = localStorage.getItem("access_token");
+            if (token) {
+                document.getElementById("login-link").style.display = "none";
+                document.getElementById("register-link").style.display= "none";
+                document.getElementById("logout-link").style.display = "block";
+            }
+            else {
+                document.getElementById("logout-link").style.display = "none";
+            }
+
+            logoutlink.addEventListener("click", function (e) {
+                e.preventDefault();
+                localStorage.removeItem("access_token");
+                localStorage.removeItem("refresh_token");
+
+                windows.location.replace("/");
+            });
+
+        });
+
+
+    </script>
+
+</body>
+
+</html>

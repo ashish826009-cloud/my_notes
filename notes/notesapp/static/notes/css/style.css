@@ -1,0 +1,133 @@
+@font-face {
+    font-family: 'neue';
+    src: url("/static/notes/fonts/NeueHaasDisplay-Roman.ttf");
+}
+*{
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+body{
+    min-height: 100vh;
+    width: 100vw;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #ECFFDC;
+    font-family: neue;
+}
+
+#nav{
+    width: 100%;
+    padding: 3vh 3vw;
+    display: flex;
+    justify-content: flex-end;
+}
+
+#nav a{
+    text-decoration: none;
+    color: black;
+}
+#nav a h4{
+    padding: 0.6vw 1.5vw;
+    border-radius: 50px;
+    background-color: #00f300;
+}
+#nav a h4:hover{
+    background-color: #5CFF5C;
+    transform: translateY(-1px);
+}
+#nav-cont{
+    display: flex;
+    gap: 2vw;
+}
+
+#main{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 30vw;
+    padding: 25px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    margin: 5vh;
+}
+.field h4{
+    margin: 0 0 8px 0;
+    font-weight: 600;
+    color: #333;
+}
+
+.field input{
+    width: 100%;
+    padding: 1vw;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    outline: none;
+
+}
+.field input:focus{
+    border-color: #5CFF5C;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+
+#note-btn{
+    display: flex;
+    height: 10vh;
+    justify-content: center;
+    align-items: flex-end;
+}
+#note-btn button{
+    cursor: pointer;
+    padding: 0.5vw 1.5vw;
+    background-color: #5CFF5C;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.5vw;
+    text-align: center;
+    font-weight: 700;
+}
+#note-btn button:hover{
+    background-color: #5cff5ca0;
+    transform: translateY(-1px);
+}
+
+#wrapper{
+    width: 100%;
+    padding: 2vw 3vw;
+}
+
+.history{
+    width: 100%;
+    margin-top: 2vw;
+}
+
+.cont{
+    min-height: 10vh;
+    width: 100%;
+    padding: 0 2vw;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+.cont h4{
+    font-size: 5vh;
+    margin-bottom: 2vh;
+}
+.cont h6{
+    font-size: 3vh;
+    margin-top: 0;
+    font-weight: 500;
+}
+#cont-title h2{
+    background-color: #00f300;
+    display: inline-block;
+    border-radius: 5vw;
+    padding: 1vw 2vw;
+}
+
+

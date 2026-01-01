@@ -1,0 +1,60 @@
+@font-face {
+    font-family: 'neue';
+    src: url("/static/notes/fonts/NeueHaasDisplay-Roman.ttf");
+}
+body{
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    font-family: neue;
+}
+#main{
+    height: 65vh;
+    width: 40vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #00f300;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.fields{
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 2vw;
+}
+.fields input{
+    height: 5vh;
+    width: 20vw;
+    border-radius: 5px;
+    border: 1px solid rgba(0, 0, 0, 0.507);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+.fields input:focus{
+    border-color: #00f300;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+
+.fields h4{
+    font-weight: 500;
+}
+
+#btn-con{
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    margin-top: 5vh;
+    
+}
+#btn-con a{
+    text-decoration: none;
+    color: black;
+    border-radius: 50px;
+    background-color: #00f300;
+    padding: 1vh 2vh;
+}

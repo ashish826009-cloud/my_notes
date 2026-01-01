@@ -1,0 +1,86 @@
+@font-face {
+    font-family: 'neue';
+    src: url("/static/notes/fonts/NeueHaasDisplay-Roman.ttf");
+}
+body{
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    font-family: neue;
+}
+#main{
+    height: 65vh;
+    width: 40vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #00f300;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.fields{
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 2vw;
+}
+.fields input{
+    height: 5vh;
+    width: 20vw;
+    border-radius: 5px;
+    border: 1px solid rgba(0, 0, 0, 0.507);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+.fields input:focus{
+    border-color: #00f300;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+
+.fields h4{
+    font-weight: 500;
+}
+
+#btn-con{
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    margin-top: 5vh;
+    
+}
+#btn-con {
+    margin-top: 20px;
+    text-align: center;
+}
+
+#btn-con button {
+    width: 100%;
+    padding: 12px 0;
+    background: linear-gradient(135deg, #79e579, #00f300);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#btn-con button:hover {
+    background: linear-gradient(135deg, #87eb87, #12f412a5);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(79, 70, 229, 0.3);
+}
+
+#btn-con button:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+}
+
+#btn-con button:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.4);
+}

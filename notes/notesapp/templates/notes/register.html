@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'notes/css/register.css' %}">
+    <title>Register</title>
+</head>
+<body>
+    <div id="main">
+         <form id="registerForm">
+            {% csrf_token %}
+            <div id="title">
+                <h1>Register</h1>
+            </div>
+            <div class="fields">
+                <h4>Username</h4>
+                <input id="username" type="text">
+            </div>
+            <div class="fields">
+                <h4>Email</h4>
+                <input id="email" type="email">
+            </div>
+            <div class="fields">
+                <h4>Password</h4>
+                <input id="password" type="password">
+            </div>
+            <div id="btn-con">
+                <button type="submit" id="registerlink">Register</button>
+            </div>
+         </form>
+    </div>
+
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.getElementById("registerForm").addEventListener("submit", function (e) {
+        e.preventDefault(); 
+
+        fetch("http://127.0.0.1:8000/api/register/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                username: document.getElementById("username").value,
+                email: document.getElementById("email").value,
+                password: document.getElementById("password").value
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            console.log("API RESPONSE:", data);
+
+            if (data.access) {
+                localStorage.setItem("access", data.access);
+                localStorage.setItem("refresh", data.refresh);
+                window.location.href = "/";
+            } else {
+                if (data.username) {
+                    alert(data.username[0]);  
+                } else if (data.email) {
+                    alert(data.email[0]);
+                } else {
+                    alert("Registration failed. Please try again.");
+                }
+                
+            }
+        })
+        .catch(err => console.error(err));
+    });
+
+});
+</script>
+
+
+</body>
+</html>
